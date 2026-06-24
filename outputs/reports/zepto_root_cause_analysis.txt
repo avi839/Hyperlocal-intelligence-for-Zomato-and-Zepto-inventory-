@@ -1,0 +1,40 @@
+
+============================================================
+CATEGORY VULNERABILITY
+============================================================
+  finding: 'Biscuits' has 29% stockout rate — highest among all categories
+  impact: Top 3 OOS categories: Biscuits, Beverages, Dairy, Bread & Batter
+  root_cause: High-demand essentials (dairy, meats) have short shelf-life and unpredictable daily consumption. Replenishment cycles are too long for perishable categories.
+  recommendation: Implement category-specific reorder frequencies: daily for perishables, weekly for packaged goods. Use IoT sensors for real-time shelf monitoring.
+
+============================================================
+DISCOUNT DRIVEN OOS
+============================================================
+  finding: OOS items had avg 5.6% discount vs 7.9% for in-stock items
+  impact: Heavily discounted items sell out -2.3% faster due to price sensitivity
+  root_cause: Promotions drive demand spikes but inventory isn't scaled to match. Marketing and supply chain teams operate in silos.
+  recommendation: Tie every promotional campaign to an automatic inventory buffer (+40% stock for promoted items). Sync marketing calendar with procurement.
+
+============================================================
+ESSENTIAL VULNERABILITY
+============================================================
+  finding: Essential categories have 16% OOS rate vs 12% for non-essentials
+  impact: Avg quantity on shelf for essentials: 3.2 units — dangerously low
+  root_cause: Perishable items have narrow shelf-life windows. Current ordering assumes constant demand, ignoring day-of-week and seasonal spikes (weekend cooking, festival meals).
+  recommendation: Increase safety stock for essentials by 50%. Implement dynamic reorder points that adjust to weekday/weekend patterns.
+
+============================================================
+THIN INVENTORY
+============================================================
+  finding: 754 items (20%) have 0-1 units left — one order away from stockout
+  impact: These items will be OOS within hours during any demand spike
+  root_cause: Dark stores are space-constrained. Inventory depth is sacrificed for breadth (more SKUs, fewer units per SKU). No demand-weighted space allocation.
+  recommendation: Use ABC analysis to allocate shelf space: A-items get 3x the space of C-items. Reduce SKU count by 20% and deepen stock for top sellers.
+
+============================================================
+MARGIN SQUEEZE
+============================================================
+  finding: Average discount across catalog: 7.6%. High-margin items (1616 items) have better availability.
+  impact: Deep-discount items are loss-leaders that drain inventory budget without replenishment priority.
+  root_cause: Procurement prioritizes high-margin items for restocking. Loss-leaders are restocked last, creating a vicious cycle of stockouts on popular items.
+  recommendation: Rebalance restocking priority: customer-facing stockout cost (lost order + churn) > inventory holding cost. Prioritize availability of top-100 items regardless of margin.

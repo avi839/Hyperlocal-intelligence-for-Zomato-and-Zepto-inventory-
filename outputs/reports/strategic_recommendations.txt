@@ -1,0 +1,27 @@
+
+============================================================
+IMMEDIATE ACTIONS
+============================================================
+  1. Cap rider concurrent deliveries to 2 during peak hours (11-14, 18-22)
+  2. Emergency restock top-50 essential items with 50% higher safety stock
+  3. Integrate weather API for real-time ETA adjustments (+15 min in storms)
+  4. Sync marketing promo calendar with procurement to buffer +40% for promoted items
+  5. Reduce delivery radius from 15km to 7km in congested metro zones
+
+============================================================
+SHORT TERM 30 DAYS
+============================================================
+  1. Deploy SARIMAX demand model in production for daily reorder suggestions
+  2. Implement dynamic pricing during peak hours to flatten demand curve
+  3. Build festival demand calendar with auto-surge rider recruitment
+  4. A/B test dark-kitchen placement in high-distance delivery zones
+  5. Launch rider rating incentive program (bonus for <25 min deliveries)
+
+============================================================
+LONG TERM 90 DAYS
+============================================================
+  1. Build real-time decision engine pipeline (Kafka + model serving)
+  2. Implement IoT shelf sensors in dark stores for live inventory tracking
+  3. Deploy reinforcement learning for dynamic rider-order matching
+  4. Build customer churn prediction model linked to delivery SLA breaches
+  5. Create automated A/B testing framework for operational interventions

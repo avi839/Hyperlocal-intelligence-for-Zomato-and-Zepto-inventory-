@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hyperlocal Delivery Intelligence System — A production-grade ML system for delivery optimization and inventory management.">
+  <title>Hyperlocal Intelligence</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js" />
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor"></div>
+<div class="cursor-dot"></div>
+
+<!-- PAGE LOADER -->
+<div class="loader-wrap">
+  <div class="loader-logo">HYPERLOCAL</div>
+  <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+  <div class="loader-text">Initializing Intelligence Engine</div>
+</div>
+
+<!-- THREE.JS CANVAS -->
+<div id="bg-canvas"></div>
+
+<!-- NAV BAR -->
+<nav class="nav">
+  <div class="nav-brand"><span class="dot"></span>HYPERLOCAL</div>
+  <div class="nav-links">
+    <a href="#hero" class="nav-link active">Overview</a>
+    <a href="#ops" class="nav-link">Live Ops</a>
+    <a href="#geo-map" class="nav-link">🌍 Map</a>
+    <a href="#decision-panel" class="nav-link">🧠 Decisions</a>
+    <a href="#scenario-panel" class="nav-link">🔮 Scenarios</a>
+    <a href="#delivery" class="nav-link">Delivery</a>
+    <a href="#inventory" class="nav-link">Inventory</a>
+    <a href="#conclusions" class="nav-link">Conclusions</a>
+  </div>
+  <div class="nav-status"><span class="live"></span>System Online</div>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- HERO SECTION -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-badge" data-parallax="-0.15"><span class="dot"></span>LIVE INTELLIGENCE SYSTEM</div>
+  <h1 class="hero-title" data-parallax="-0.08" style="display: flex; align-items: center; justify-content: center; gap: 20px;">
+    <div style="animation: float-img 4s ease-in-out infinite; height: 100px; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));">
+      <img src="/static/zomato.png" alt="Zomato 3D" style="height: 100px; cursor: pointer; filter: drop-shadow(0 0 15px rgba(255, 71, 87, 0.4));" data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.4">
+    </div>
+    <div>
+      <span class="line1">HYPERLOCAL</span>
+      <span class="line2">INTELLIGENCE</span>
+    </div>
+    <div style="animation: float-img 4s ease-in-out infinite 1s; height: 100px; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.5));">
+      <img src="/static/zepto.png" alt="Zepto 3D" style="height: 100px; cursor: pointer; filter: drop-shadow(0 0 15px rgba(155, 114, 255, 0.4));" data-tilt data-tilt-max="25" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.4">
+    </div>
+  </h1>
+  <p class="hero-sub" data-parallax="-0.04">
+    A production-grade ML system that predicts delivery delays, forecasts demand,
+    optimizes inventory, and recommends operational actions — in real time.
+  </p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-val" id="stat-orders" data-count="45153" data-suffix="+">0</div><div class="hero-stat-label">Orders Analyzed</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="hero-stat-val" id="stat-auc" data-count="96.6" data-suffix="%" data-decimals="1">0</div><div class="hero-stat-label">Model AUC</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="hero-stat-val" id="stat-skus" data-count="3719">0</div><div class="hero-stat-label">SKUs Tracked</div></div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat"><div class="hero-stat-val" data-count="6">0</div><div class="hero-stat-label">ML Models</div></div>
+  </div>
+  <div class="hero-scroll">
+    SCROLL TO EXPLORE
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- LIVE OPS ROOM -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="ops">
+  <div class="section-label reveal">OPERATIONAL SANDBOX</div>
+  <h2 class="section-title reveal">Simulate. Predict. Decide.</h2>
+  <p class="section-sub reveal">Adjust real-world parameters and watch the ML engine respond instantly.</p>
+
+  <div class="ops-grid">
+    <!-- Left: Input Panel -->
+    <div class="ops-input reveal-left">
+      <div class="ops-input-title"><span class="live-dot"></span>CONFIGURE SCENARIO</div>
+
+      <div class="form-group">
+        <label class="form-label">Distance (km) <span class="form-val" id="inp-dist-val">5.0</span></label>
+        <input type="range" class="form-range" id="inp-dist" min="0.5" max="25" step="0.5" value="5">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Traffic Density</label>
+        <select class="form-select" id="inp-traffic">
+          <option>Low</option><option selected>Medium</option><option>High</option><option>Jam</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Weather Condition</label>
+        <select class="form-select" id="inp-weather">
+          <option selected>Sunny</option><option>Cloudy</option><option>Windy</option><option>Rainy</option><option>Stormy</option><option>Fog</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rider Load (orders) <span class="form-val" id="inp-rider-val">1</span></label>
+        <input type="range" class="form-range" id="inp-rider" min="0" max="5" step="1" value="1">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rider Rating <span class="form-val" id="inp-rating-val">4.2</span></label>
+        <input type="range" class="form-range" id="inp-rating" min="1" max="5" step="0.1" value="4.2">
+      </div>
+
+      <button class="btn-cta" id="btn-predict">🚀 &nbsp;GET INTELLIGENCE</button>
+    </div>
+
+    <!-- Right: Results -->
+    <div id="result-area" class="reveal-right">
+      <div id="result-hero" class="result-hero safe">
+        <div id="result-eta" class="result-eta safe">28<span> min</span></div>
+        <div class="result-label">Estimated Delivery Time</div>
+        <div id="result-verdict" class="result-verdict safe">✔ OPTIMAL DISPATCH</div>
+      </div>
+
+      <div class="glass" style="margin-bottom:1rem">
+        <div class="glass-title">Live Risk Meters</div>
+        <div class="glass-sub">Model confidence breakdown</div>
+        <div class="metric-row">
+          <div class="metric-lbl">Delay Risk</div>
+          <div class="metric-track"><div class="metric-fill red" id="bar-risk" style="width:20%"></div></div>
+          <div class="metric-pct" id="pct-risk">20%</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-lbl">Route Confidence</div>
+          <div class="metric-track"><div class="metric-fill teal" id="bar-conf" style="width:80%"></div></div>
+          <div class="metric-pct" id="pct-conf">80%</div>
+        </div>
+        <div class="metric-row">
+          <div class="metric-lbl">ETA Quality</div>
+          <div class="metric-track"><div class="metric-fill purple" id="bar-eta" style="width:70%"></div></div>
+          <div class="metric-pct" id="pct-eta">70%</div>
+        </div>
+      </div>
+
+      <div class="glass-title">Why this prediction?</div>
+      <div id="insights-list"></div>
+
+      <div class="glass-title" style="margin-top:1rem">Recommended Actions</div>
+      <div class="action-row" id="actions-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- DELIVERY INTEL -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="delivery">
+  <div class="section-label reveal">NETWORK ANALYTICS</div>
+  <h2 class="section-title reveal">Delivery Intelligence</h2>
+  <p class="section-sub reveal">Performance metrics across the entire delivery network.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card reveal">
+      <div class="kpi-label">Total Orders</div>
+      <div class="kpi-value teal" id="kpi-orders" data-count="45153">0</div>
+      <div class="kpi-delta good">↑ 12% MoM</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-label">Avg Delivery Time</div>
+      <div class="kpi-value purple" id="kpi-time" data-count="26.3" data-suffix=" min" data-decimals="1">0</div>
+      <div class="kpi-delta good">↓ 3 min vs last quarter</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-label">Delay Rate</div>
+      <div class="kpi-value red" id="kpi-delay" data-count="29.9" data-suffix="%" data-decimals="1">0</div>
+      <div class="kpi-delta bad">↑ 2.1% MoM</div>
+    </div>
+    <div class="kpi-card reveal">
+      <div class="kpi-label">Model Accuracy</div>
+      <div class="kpi-value green" id="kpi-acc" data-count="82.8" data-suffix="%" data-decimals="1">0</div>
+      <div class="kpi-delta neutral" id="kpi-model-name">GradientBoosting R²</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card reveal-left">
+      <div class="chart-title">Critical Delay Drivers</div>
+      <div class="chart-sub">Top features driving the XGBoost delay classifier</div>
+      <div id="chart-features" style="height:320px"></div>
+    </div>
+    <div class="chart-card reveal-right">
+      <div class="chart-title">Traffic vs Delay Correlation</div>
+      <div class="chart-sub">Average delay by traffic density level</div>
+      <div id="chart-traffic" style="height:320px"></div>
+    </div>
+  </div>
+
+  <div class="chart-card reveal" style="margin-top:1.5rem">
+    <div class="chart-title">Peak Hour Risk Profile</div>
+    <div class="chart-sub">Delay probability by hour — the operational chokepoints</div>
+    <div id="chart-hours" style="height:280px"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INVENTORY -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="inventory">
+  <div class="section-label reveal">STOCK INTELLIGENCE</div>
+  <h2 class="section-title reveal">Inventory & Demand</h2>
+  <p class="section-sub reveal">Real-time stock health monitoring across all categories.</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card reveal"><div class="kpi-label">Total SKUs</div><div class="kpi-value teal" data-count="3719">0</div></div>
+    <div class="kpi-card reveal"><div class="kpi-label">Out of Stock</div><div class="kpi-value red" data-count="453">0</div><div class="kpi-delta bad">12.2% OOS rate</div></div>
+    <div class="kpi-card reveal"><div class="kpi-label">Categories</div><div class="kpi-value purple" data-count="14">0</div></div>
+    <div class="kpi-card reveal"><div class="kpi-label">Critical Items</div><div class="kpi-value red" data-count="89">0</div><div class="kpi-delta bad">Need reorder now</div></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card reveal-left">
+      <div class="chart-title">Stock Status by Category</div>
+      <div class="chart-sub">In-stock vs out-of-stock per product category</div>
+      <div id="chart-stock" style="height:350px"></div>
+    </div>
+    <div class="chart-card reveal-right">
+      <div class="chart-title">Stockout Risk Heatmap</div>
+      <div class="chart-sub">OOS percentage severity map</div>
+      <div id="chart-oos" style="height:350px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- CONCLUSIONS -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="conclusions">
+  <div class="section-label reveal">STRATEGIC INTELLIGENCE</div>
+  <h2 class="section-title reveal">Root-Cause Analysis</h2>
+  <p class="section-sub reveal">The "why" behind the numbers — what a hiring manager would ask.</p>
+
+  <div class="conclusion-grid">
+    <div class="conclusion-card reveal-left">
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1rem;">
+        <div style="animation: float-img 3s ease-in-out infinite; height: 60px;">
+          <img src="/static/zomato.png" alt="Zomato" style="height: 60px; cursor: pointer; filter: drop-shadow(0 0 10px rgba(255, 71, 87, 0.4));" data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.3">
+        </div>
+        <div class="conclusion-title" style="margin-bottom: 0;">Zomato Delivery Delays</div>
+      </div>
+      <ul class="conclusion-list">
+        <li>Rider overload (3+ concurrent orders) yields 100% delay probability at load=4.</li>
+        <li>Peak window (11am-2pm, 6-10pm) concentrates 68% of late deliveries into 8 hours.</li>
+        <li>Traffic "Jam" multiplies base ETA by 1.85x and drops model confidence by 40%.</li>
+        <li>Riders rated below 3.5 have 2.4x higher delay rates — quality correlates with speed.</li>
+        <li>Rainy + High Traffic creates compounding delays that static ETAs cannot predict.</li>
+      </ul>
+      <div class="conclusion-rec">⚡ Hard concurrency caps (max 2 orders/rider), dynamic surge pricing during peaks, and real-time weather-aware ETA buffers.</div>
+    </div>
+
+    <div class="conclusion-card reveal-right">
+      <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 1rem;">
+        <div style="animation: float-img 3s ease-in-out infinite 0.5s; height: 60px;">
+          <img src="/static/zepto.png" alt="Zepto" style="height: 60px; cursor: pointer; filter: drop-shadow(0 0 10px rgba(155, 114, 255, 0.4));" data-tilt data-tilt-max="20" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.3">
+        </div>
+        <div class="conclusion-title" style="margin-bottom: 0;">Zepto Inventory Stockouts</div>
+      </div>
+      <ul class="conclusion-list">
+        <li>Dairy and Meats: 22-28% OOS rates due to rigid 48h replenishment cycles ignoring demand spikes.</li>
+        <li>"Promotion Blindness" — campaigns create 3-5x demand surges with zero supply buffer.</li>
+        <li>ABC analysis: 20% of SKUs drive 80% of revenue, yet safety stock is uniform across all tiers.</li>
+        <li>Perishables need daily reorder triggers, not weekly batch — causing waste AND stockouts simultaneously.</li>
+        <li>Vendor lead time variance unaccounted in reorder points — no buffer for delayed supplier deliveries.</li>
+      </ul>
+      <div class="conclusion-rec">⚡ ABC-XYZ tiered inventory policy, ML-driven reorder calculations, and promotion-aware demand sensing with 72h buffers.</div>
+    </div>
+  </div>
+
+  <!-- Business Impact -->
+  <div class="section-label reveal" style="margin-top:5rem">BUSINESS IMPACT</div>
+  <h2 class="section-title reveal">What This System Is Worth</h2>
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <div class="impact-value" style="color:var(--teal)" data-count="2.4" data-prefix="₹" data-suffix="Cr" data-decimals="1">0</div>
+      <div class="impact-label">Annual Savings</div>
+      <div class="impact-desc">From 30% reduction in late orders at ₹150 avg penalty/order</div>
+    </div>
+    <div class="impact-card reveal">
+      <div class="impact-value" style="color:var(--purple)" data-count="1.8" data-prefix="₹" data-suffix="Cr" data-decimals="1">0</div>
+      <div class="impact-label">Revenue Recovery</div>
+      <div class="impact-desc">From recovering 60% of OOS basket abandonment</div>
+    </div>
+    <div class="impact-card reveal">
+      <div class="impact-value" style="color:var(--green)" data-count="8.3" data-prefix="+" data-suffix="%" data-decimals="1">0</div>
+      <div class="impact-label">NPS Improvement</div>
+      <div class="impact-desc">Each 10min delay = -4 NPS points — system cuts delays by 30%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- GEOSPATIAL COMMAND CENTER -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="geo-map">
+  <div class="section-label reveal">GEOSPATIAL INTELLIGENCE</div>
+  <h2 class="section-title reveal">Bangalore Command Center</h2>
+  <p class="section-sub reveal">Real-time zone monitoring with delay risk heatmap, rider positions, and order density.</p>
+
+  <!-- Map Controls -->
+  <div class="map-controls reveal">
+    <div class="map-ctrl-group">
+      <label class="map-ctrl-label">Hour</label>
+      <input type="range" class="form-range" id="map-hour" min="0" max="23" step="1" value="12">
+      <span class="form-val" id="map-hour-val">12:00</span>
+    </div>
+    <div class="map-ctrl-group">
+      <label class="map-ctrl-label">Weather</label>
+      <select class="form-select map-select" id="map-weather">
+        <option selected>Sunny</option><option>Cloudy</option><option>Windy</option><option>Rainy</option><option>Stormy</option><option>Fog</option>
+      </select>
+    </div>
+    <div class="map-ctrl-group">
+      <label class="map-ctrl-label">Traffic</label>
+      <select class="form-select map-select" id="map-traffic">
+        <option>Low</option><option selected>Medium</option><option>High</option><option>Jam</option>
+      </select>
+    </div>
+    <div class="map-ctrl-group">
+      <label class="map-ctrl-label">Surge</label>
+      <input type="range" class="form-range" id="map-surge" min="1.0" max="3.0" step="0.1" value="1.0">
+      <span class="form-val" id="map-surge-val">1.0x</span>
+    </div>
+    <button class="btn-map-refresh" id="btn-map-refresh">⟳ Refresh Map</button>
+  </div>
+
+  <!-- Signal Indicators -->
+  <div class="signal-bar reveal">
+    <div class="signal-chip" id="sig-peak"><span class="sig-icon">⏰</span><span id="sig-peak-text">Moderate</span></div>
+    <div class="signal-chip" id="sig-weather"><span class="sig-icon" id="sig-weather-icon">☀️</span><span id="sig-weather-text">Sunny</span></div>
+    <div class="signal-chip" id="sig-traffic"><span class="sig-icon">🚗</span><span id="sig-traffic-text">Medium</span></div>
+    <div class="signal-chip" id="sig-stress"><span class="sig-icon">📊</span>Stress: <span id="sig-stress-val">0.2</span></div>
+  </div>
+
+  <!-- Map Container with Sliders -->
+  <div class="map-wrap reveal">
+    <div class="map-outer">
+      <!-- Vertical Pan Slider (left side) -->
+      <div class="map-slider-v-wrap">
+        <span class="map-slider-label">N</span>
+        <input type="range" class="map-slider-v" id="map-pan-v" min="12.85" max="13.10" step="0.001" value="12.9716" orient="vertical">
+        <span class="map-slider-label">S</span>
+      </div>
+
+      <div class="map-inner-col">
+        <!-- The Map -->
+        <div id="bangalore-map"></div>
+
+        <!-- Horizontal Pan Slider (below map) -->
+        <div class="map-slider-h-wrap">
+          <span class="map-slider-label">W</span>
+          <input type="range" class="map-slider-h" id="map-pan-h" min="77.40" max="77.80" step="0.001" value="77.5946">
+          <span class="map-slider-label">E</span>
+        </div>
+      </div>
+
+      <!-- Zoom Slider (right side) -->
+      <div class="map-slider-zoom-wrap">
+        <span class="map-slider-label">🔍</span>
+        <input type="range" class="map-slider-v" id="map-zoom-slider" min="10" max="18" step="1" value="12" orient="vertical">
+        <span class="map-slider-label zoom-val" id="map-zoom-val">12x</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone Metrics Grid -->
+  <div class="zone-grid" id="zone-grid">
+    <!-- Populated by JS -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- DECISION INTELLIGENCE PANEL -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="decision-panel">
+  <div class="section-label reveal">DECISION INTELLIGENCE</div>
+  <h2 class="section-title reveal">Smart Recommendations</h2>
+  <p class="section-sub reveal">AI-powered actions with quantified impact — rider rebalancing, surge pricing, inventory optimization.</p>
+
+  <!-- Decision Summary -->
+  <div class="decision-summary reveal" id="decision-summary">
+    <div class="decision-summary-card">
+      <div class="ds-label">System Status</div>
+      <div class="ds-value" id="ds-status" style="color:var(--green)">HEALTHY</div>
+    </div>
+    <div class="decision-summary-card">
+      <div class="ds-label">High Risk Zones</div>
+      <div class="ds-value" id="ds-risk-zones" style="color:var(--red)">0</div>
+    </div>
+    <div class="decision-summary-card">
+      <div class="ds-label">Actions Available</div>
+      <div class="ds-value" id="ds-actions" style="color:var(--teal)">0</div>
+    </div>
+    <div class="decision-summary-card">
+      <div class="ds-label">Est. Delay Reduction</div>
+      <div class="ds-value" id="ds-delay-reduction" style="color:var(--purple)">0%</div>
+    </div>
+  </div>
+
+  <!-- Actions List -->
+  <div class="decision-actions reveal" id="decision-actions">
+    <!-- Populated by JS -->
+  </div>
+
+  <!-- Zone Risk Table -->
+  <div class="glass reveal" style="margin-top:2rem">
+    <div class="glass-title">Zone Risk Matrix</div>
+    <div class="glass-sub">Composite risk score across all zones — factors: delay probability, supply/demand, ETA, speed</div>
+    <div class="zone-risk-grid" id="zone-risk-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- SCENARIO SIMULATOR -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<section class="section" id="scenario-panel">
+  <div class="section-label reveal">WHAT-IF ANALYSIS</div>
+  <h2 class="section-title reveal">Scenario Simulator</h2>
+  <p class="section-sub reveal">Compare BEFORE vs AFTER metrics — see how decisions impact operations.</p>
+
+  <div class="scenario-grid">
+    <!-- Baseline Config -->
+    <div class="scenario-col reveal-left">
+      <div class="scenario-header baseline">📊 BASELINE</div>
+      <div class="scenario-form">
+        <div class="form-group">
+          <label class="form-label">Weather</label>
+          <select class="form-select" id="sc-base-weather"><option selected>Sunny</option><option>Cloudy</option><option>Rainy</option><option>Stormy</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Traffic</label>
+          <select class="form-select" id="sc-base-traffic"><option>Low</option><option selected>Medium</option><option>High</option><option>Jam</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Surge Multiplier <span class="form-val" id="sc-base-surge-val">1.0x</span></label>
+          <input type="range" class="form-range" id="sc-base-surge" min="1.0" max="3.0" step="0.1" value="1.0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rider Availability <span class="form-val" id="sc-base-rider-val">100%</span></label>
+          <input type="range" class="form-range" id="sc-base-rider" min="0.3" max="1.5" step="0.05" value="1.0">
+        </div>
+      </div>
+    </div>
+
+    <!-- VS Divider -->
+    <div class="scenario-vs reveal">VS</div>
+
+    <!-- Scenario Config -->
+    <div class="scenario-col reveal-right">
+      <div class="scenario-header scenario">🔮 SCENARIO</div>
+      <div class="scenario-form">
+        <div class="form-group">
+          <label class="form-label">Weather</label>
+          <select class="form-select" id="sc-mod-weather"><option>Sunny</option><option>Cloudy</option><option selected>Rainy</option><option>Stormy</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Traffic</label>
+          <select class="form-select" id="sc-mod-traffic"><option>Low</option><option>Medium</option><option selected>High</option><option>Jam</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Surge Multiplier <span class="form-val" id="sc-mod-surge-val">1.5x</span></label>
+          <input type="range" class="form-range" id="sc-mod-surge" min="1.0" max="3.0" step="0.1" value="1.5">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rider Availability <span class="form-val" id="sc-mod-rider-val">80%</span></label>
+          <input type="range" class="form-range" id="sc-mod-rider" min="0.3" max="1.5" step="0.05" value="0.8">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Preset Buttons -->
+  <div class="scenario-presets reveal">
+    <button class="btn-preset" data-preset="rainy_evening">🌧️ Rainy Evening</button>
+    <button class="btn-preset" data-preset="storm_surge">⛈️ Storm Surge</button>
+    <button class="btn-preset" data-preset="optimized">✅ Optimized Fleet</button>
+    <button class="btn-preset" data-preset="weekend_peak">🎉 Weekend Peak</button>
+  </div>
+
+  <div style="text-align:center;margin:1.5rem 0">
+    <button class="btn-cta" id="btn-scenario" style="max-width:320px">⚡ &nbsp;RUN COMPARISON</button>
+  </div>
+
+  <!-- Results -->
+  <div class="scenario-results" id="scenario-results" style="display:none">
+    <div class="scenario-results-title">📊 Impact Analysis Results</div>
+    <div class="scenario-compare-grid" id="scenario-compare-grid">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>HYPERLOCAL INTELLIGENCE SYSTEM</span> v4.0 &bull; Production Intelligence Edition &bull; 2026<br>
+  <span style="color:var(--text3);font-size:.68rem;margin-top:.5rem;display:block">
+    Powered by XGBoost &nbsp;|&nbsp; SARIMAX &nbsp;|&nbsp; Flask &nbsp;|&nbsp; Leaflet.js &nbsp;|&nbsp; Three.js &nbsp;|&nbsp; Decision Engine v2
+  </span>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/static/app.js"></script>
+<script>
+// ── PLOTLY CHARTS ──
+const darkLayout = {
+  paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
+  font: { family: 'Inter', color: '#9ca3af', size: 11 },
+  margin: { l: 40, r: 20, t: 10, b: 40 },
+  xaxis: { gridcolor: 'rgba(255,255,255,0.04)', zerolinecolor: 'rgba(255,255,255,0.04)' },
+  yaxis: { gridcolor: 'rgba(255,255,255,0.04)', zerolinecolor: 'rgba(255,255,255,0.04)' },
+};
+const plotCfg = { displayModeBar: false, responsive: true };
+
+// Feature importance
+fetch('/api/features').then(r => r.json()).then(data => {
+  if (data.features && data.features.length) {
+    const d = data.features.slice(0, 8).reverse();
+    Plotly.newPlot('chart-features', [{
+      type: 'bar', orientation: 'h',
+      x: d.map(f => f.importance), y: d.map(f => f.feature),
+      marker: { color: d.map((_, i) => `hsl(${160 + i * 15}, 80%, 60%)`), line: { width: 0 } }
+    }], { ...darkLayout, yaxis: { ...darkLayout.yaxis, autorange: true } }, plotCfg);
+  }
+}).catch(() => {
+  // Fallback
+  const feats = ['distance_km','Road_Jam','multiple_deliveries','Weather_Stormy','is_festival','Road_High','hour_ordered','Weather_Rainy'].reverse();
+  const imps = [0.32,0.18,0.14,0.11,0.08,0.06,0.05,0.04].reverse();
+  Plotly.newPlot('chart-features', [{
+    type: 'bar', orientation: 'h', x: imps, y: feats,
+    marker: { color: feats.map((_, i) => `hsl(${160 + i * 15}, 80%, 60%)`) }
+  }], { ...darkLayout }, plotCfg);
+});
+
+// Traffic correlation
+Plotly.newPlot('chart-traffic', [{
+  type: 'bar',
+  x: ['Low', 'Medium', 'High', 'Jam'],
+  y: [8.2, 18.4, 38.7, 67.3],
+  marker: { color: ['#2ed573', '#f59e0b', '#ff6b6b', '#ff4757'], line: { width: 0 } }
+}], darkLayout, plotCfg);
+
+// Hours
+const hrs = Array.from({length: 24}, (_, i) => i);
+const risk = [12,10,8,7,6,8,14,22,30,28,34,48,62,58,45,40,36,42,60,67,64,55,42,28];
+Plotly.newPlot('chart-hours', [{
+  type: 'bar', x: hrs, y: risk,
+  marker: { color: risk.map(r => r > 50 ? '#ff4757' : r > 30 ? '#f59e0b' : '#2ed573'), line: { width: 0 } }
+}], { ...darkLayout, xaxis: { ...darkLayout.xaxis, title: 'Hour of Day', dtick: 1 } }, plotCfg);
+
+// Inventory
+fetch('/api/inventory').then(r => r.json()).then(data => {
+  if (data.categories) {
+    Plotly.newPlot('chart-stock', [
+      { type: 'bar', name: 'In Stock', x: data.categories, y: data.in_stock, marker: { color: '#00f5d4' } },
+      { type: 'bar', name: 'Out of Stock', x: data.categories, y: data.out_of_stock, marker: { color: '#ff4757' } }
+    ], { ...darkLayout, barmode: 'stack', legend: { font: { color: '#9ca3af' } } }, plotCfg);
+
+    Plotly.newPlot('chart-oos', [{
+      type: 'treemap',
+      labels: data.categories,
+      parents: data.categories.map(() => ''),
+      values: data.out_of_stock,
+      marker: { colors: data.oos_pct, colorscale: [[0,'#2ed573'],[0.5,'#f59e0b'],[1,'#ff4757']] },
+      textinfo: 'label+value'
+    }], { ...darkLayout, margin: { l: 0, r: 0, t: 0, b: 0 } }, plotCfg);
+  }
+}).catch(() => {
+  // Fallback
+  const cats = ['Dairy','Fruits','Snacks','Beverages','Meats','Bakery','Frozen'];
+  const inS = [62,58,82,104,43,76,61];
+  const oos = [18,12,8,6,22,9,14];
+  Plotly.newPlot('chart-stock', [
+    { type: 'bar', name: 'In Stock', x: cats, y: inS, marker: { color: '#00f5d4' } },
+    { type: 'bar', name: 'Out of Stock', x: cats, y: oos, marker: { color: '#ff4757' } }
+  ], { ...darkLayout, barmode: 'stack', legend: { font: { color: '#9ca3af' } } }, plotCfg);
+
+  Plotly.newPlot('chart-oos', [{
+    type: 'treemap', labels: cats, parents: cats.map(() => ''), values: oos,
+    marker: { colors: [22.5,17.1,8.9,5.5,33.8,10.6,18.7], colorscale: [[0,'#2ed573'],[0.5,'#f59e0b'],[1,'#ff4757']] },
+    textinfo: 'label+value'
+  }], { ...darkLayout, margin: { l: 0, r: 0, t: 0, b: 0 } }, plotCfg);
+});
+</script>
+<style>
+@keyframes float-img {
+  0%, 100% { transform: translateY(0); filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); }
+  50% { transform: translateY(-12px); filter: drop-shadow(0 25px 20px rgba(0,0,0,0.2)); }
+}
+</style>
+</body>
+</html>

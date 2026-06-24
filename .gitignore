@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Large data files (exceed GitHub 100MB limit)
+*.csv
+*.xlsx
+*.xls
+zomato2.csv
+retail_sales.csv
+Zomato Dataset.csv
+zepto_v1.xlsx
+zepto_v2.csv
+zomato.csv
+Food_Delivery_Times.csv
+
+# ML model artifacts
+outputs/models/*.pkl
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

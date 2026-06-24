@@ -1,0 +1,16 @@
+🔑 Top 5 delay risk factors: Delivery_person_Ratings, multiple_deliveries, traffic_encoded, weather_encoded, distance_x_traffic
+🌧️ Worst weather for delays: Cloudy (43.8% delay rate)
+🚗 Worst traffic: Jam (50.7% delay rate)
+📏 Delay rate by distance: {Interval(0, 3, closed='right'): 0.0989345509893455, Interval(3, 6, closed='right'): 0.14510337996780984, Interval(6, 10, closed='right'): 0.20841545976518983, Interval(10, 20, closed='right'): 0.4541466024612092, Interval(20, 50, closed='right'): 0.443342776203966}
+⏰ Peak-hour delay rate: 44.7% vs Off-peak: 18.3%
+🏍️ High-load (3+) delay: 100.0% vs Low-load (≤1): 26.1%
+🎉 Festival delay: 100.0% vs Normal: 28.5%
+📊 Best regressor: XGBoost (R²=0.8256)
+📊 Best classifier: XGBoost (AUC=0.9846)
+
+📌 OPERATIONAL RECOMMENDATIONS:
+  1. Limit rider load to 3 concurrent deliveries (reduces delay by ~74%)
+  2. Deploy extra riders during peak hours [11, 12, 13, 18, 19, 20, 21] (delay rate 45%)
+  3. Add weather surcharge/buffer during Cloudy conditions
+  4. Pre-position riders near high-demand areas during festivals
+  5. Flag orders > 10km + Jam traffic for priority reassignment

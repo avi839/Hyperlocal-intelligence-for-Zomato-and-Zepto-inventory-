@@ -1,0 +1,260 @@
+{
+  "regression": {
+    "results": {
+      "Ridge": {
+        "r2": 0.5646,
+        "mae": 4.9,
+        "rmse": 6.16,
+        "cv_mean": 0.5728,
+        "cv_std": 0.0018
+      },
+      "RandomForest": {
+        "r2": 0.8264,
+        "mae": 3.11,
+        "rmse": 3.89,
+        "cv_mean": 0.8256,
+        "cv_std": 0.0021
+      },
+      "GradientBoosting": {
+        "r2": 0.8278,
+        "mae": 3.12,
+        "rmse": 3.87,
+        "cv_mean": 0.8242,
+        "cv_std": 0.0035
+      }
+    },
+    "best_model": "GradientBoosting",
+    "feature_importance": [
+      {
+        "Feature": "Delivery_person_Ratings",
+        "Importance": 0.23094862640152117
+      },
+      {
+        "Feature": "Road_traffic_density_Low",
+        "Importance": 0.11824478104799344
+      },
+      {
+        "Feature": "distance_km",
+        "Importance": 0.116418100946732
+      },
+      {
+        "Feature": "multiple_deliveries",
+        "Importance": 0.11634334613587588
+      },
+      {
+        "Feature": "Delivery_person_Age",
+        "Importance": 0.10372866629187634
+      },
+      {
+        "Feature": "Vehicle_condition",
+        "Importance": 0.0938835886131588
+      },
+      {
+        "Feature": "Weather_conditions_Sunny",
+        "Importance": 0.07482234869379326
+      },
+      {
+        "Feature": "Weather_conditions_Fog",
+        "Importance": 0.041227091725936554
+      },
+      {
+        "Feature": "Road_traffic_density_Jam",
+        "Importance": 0.032530733629949474
+      },
+      {
+        "Feature": "Weather_conditions_Windy",
+        "Importance": 0.019688404227734053
+      }
+    ]
+  },
+  "classification": {
+    "results": {
+      "LogisticRegression": {
+        "accuracy": 0.8769,
+        "precision": 0.696,
+        "recall": 0.5345,
+        "f1": 0.6046,
+        "auc": 0.9209,
+        "confusion_matrix": [
+          [
+            6839,
+            359
+          ],
+          [
+            716,
+            822
+          ]
+        ]
+      },
+      "RandomForest": {
+        "accuracy": 0.9169,
+        "precision": 0.8076,
+        "recall": 0.6931,
+        "f1": 0.746,
+        "auc": 0.9662,
+        "confusion_matrix": [
+          [
+            6944,
+            254
+          ],
+          [
+            472,
+            1066
+          ]
+        ]
+      }
+    },
+    "best_model": "RandomForest",
+    "feature_importance": [
+      {
+        "Feature": "distance_km",
+        "Importance": 0.20204551291573983
+      },
+      {
+        "Feature": "multiple_deliveries",
+        "Importance": 0.1692497334746974
+      },
+      {
+        "Feature": "Delivery_person_Ratings",
+        "Importance": 0.16269677004191366
+      },
+      {
+        "Feature": "Delivery_person_Age",
+        "Importance": 0.08206708011996595
+      },
+      {
+        "Feature": "Vehicle_condition",
+        "Importance": 0.06990257259154446
+      },
+      {
+        "Feature": "Road_traffic_density_Jam",
+        "Importance": 0.06622171757576496
+      },
+      {
+        "Feature": "Road_traffic_density_Low",
+        "Importance": 0.05712200274083076
+      },
+      {
+        "Feature": "Weather_conditions_Sunny",
+        "Importance": 0.044068083760125526
+      },
+      {
+        "Feature": "Weather_conditions_Fog",
+        "Importance": 0.0392132967557538
+      },
+      {
+        "Feature": "Road_traffic_density_Medium",
+        "Importance": 0.015207028554851829
+      }
+    ]
+  },
+  "data_stats": {
+    "total_orders": 43676,
+    "avg_delivery_time": 26.3,
+    "median_delivery_time": 26.0,
+    "std_delivery_time": 9.4,
+    "delay_rate": 17.5,
+    "avg_distance": 9.9,
+    "avg_rating": 4.63,
+    "avg_age": 29.6,
+    "weather_distribution": {
+      "Fog": 7434,
+      "Stormy": 7364,
+      "Cloudy": 7274,
+      "Sandstorms": 7237,
+      "Windy": 7211,
+      "Sunny": 7065,
+      "nan": 91
+    },
+    "traffic_distribution": {
+      "Low": 14975,
+      "Jam": 13706,
+      "Medium": 10612,
+      "High": 4292,
+      "nan": 91
+    },
+    "city_distribution": {
+      "Metropolitian": 32650,
+      "Urban": 9737,
+      "nan": 1137,
+      "Semi-Urban": 152
+    },
+    "vehicle_distribution": {
+      "motorcycle": 25488,
+      "scooter": 14619,
+      "electric_scooter": 3554,
+      "bicycle": 15
+    },
+    "hourly_delay_risk": [],
+    "traffic_delay_rate": {
+      "Jam": 34.2,
+      "High": 13.0,
+      "Medium": 16.8,
+      "Low": 4.2,
+      "nan": 9.9
+    },
+    "weather_delay_rate": {
+      "Fog": 29.3,
+      "Stormy": 13.1,
+      "Sandstorms": 13.0,
+      "Windy": 13.4,
+      "Cloudy": 28.7,
+      "Sunny": 7.3,
+      "nan": 9.9
+    }
+  },
+  "inventory": {
+    "total_skus": 3732,
+    "total_oos": 453,
+    "oos_rate": 12.1,
+    "categories": 14,
+    "worst_categories": [
+      {
+        "Category": "Biscuits",
+        "oos_pct": 28.6
+      },
+      {
+        "Category": "Beverages",
+        "oos_pct": 21.7
+      },
+      {
+        "Category": "Dairy, Bread & Batter",
+        "oos_pct": 21.7
+      },
+      {
+        "Category": "Meats, Fish & Eggs",
+        "oos_pct": 19.0
+      },
+      {
+        "Category": "Health & Hygiene",
+        "oos_pct": 13.4
+      }
+    ]
+  },
+  "feature_cols": [
+    "distance_km",
+    "Delivery_person_Age",
+    "Delivery_person_Ratings",
+    "Vehicle_condition",
+    "multiple_deliveries",
+    "Weather_conditions_Fog",
+    "Weather_conditions_Sandstorms",
+    "Weather_conditions_Stormy",
+    "Weather_conditions_Sunny",
+    "Weather_conditions_Windy",
+    "Weather_conditions_nan",
+    "Road_traffic_density_Jam",
+    "Road_traffic_density_Low",
+    "Road_traffic_density_Medium",
+    "Road_traffic_density_nan",
+    "Type_of_vehicle_electric_scooter",
+    "Type_of_vehicle_motorcycle",
+    "Type_of_vehicle_scooter",
+    "Type_of_order_Drinks",
+    "Type_of_order_Meal",
+    "Type_of_order_Snack",
+    "City_Semi-Urban",
+    "City_Urban",
+    "City_nan"
+  ]
+}
